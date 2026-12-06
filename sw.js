@@ -21,7 +21,8 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+    // удаляем только свои старые копии (oge-go-…): копии «Фронта грамматики», «Учёта занятий» и «Философии» не трогаем
+    return Promise.all(keys.filter(function (k) { return k.indexOf('oge-go-') === 0 && k !== VERSION; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
