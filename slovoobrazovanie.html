@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Способы словообразования</title>
+<meta name="claude:search" content="Интерактивный тренажёр по русскому языку для 6 класса: способы образования слов и переход слов из одной части речи в другую. Ученик читает памятку, определяет способ образования, отличает прилагательное от существительного в парах предложений и находит слова, образованные переходом. Школьная доска в шапке, карточки с мгновенной проверкой и объяснениями, итог с темами на повторение и печатная карточка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Neucha&family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружелюбный учитель, спокойно и точно
+   IDEA: школьная доска + рабочая карточка из тетради
+   PICTURE: доска со схемой «столовая ложка → в столовой»: слово меняет часть речи
+   COLOUR and TYPE: тёмно-зелёная доска, мел, жёлтый мелок; бумага; Neucha + PT Sans/PT Serif
+   LAYOUT: доска сверху, вкладки шагов, одна карточка-задание в колонке */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#17181a);--paper:light-dark(#fff,#222427);--ink:light-dark(#22252a,#eceae4);--mute:light-dark(#5f646c,#a4a7ad);--line:light-dark(#dcd8cc,#3a3d42);--board:#23493b;--chalk:#f1efe6;--yel:#f2c94c;--acc:light-dark(#1d5c47,#7fd1ac);--ok:light-dark(#21784a,#6fd39b);--okbg:light-dark(#e4f4ea,#1d3427);--bad:light-dark(#b3332a,#ff8a7f);--badbg:light-dark(#fbe7e4,#3b2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+mark{background:none;color:inherit;font-weight:700;border-bottom:3px solid var(--yel);padding:0 1px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.print-only{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="screen-only">
+
+<style>
+.board{background:var(--board);color:var(--chalk);padding:clamp(24px,4vw,48px) max(5vw,16px);background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.04),transparent 45%);border-bottom:10px solid #6b4b2e}
+.bwrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.board h1{font-size:clamp(32px,5vw,48px);color:#fff}
+.board .sub{font-family:Neucha,cursive;font-size:21px;margin:10px 0 0;opacity:.9}
+.chalk{font-family:Neucha,cursive;font-size:clamp(19px,2.6vw,24px);line-height:1.35;border:2px dashed rgba(241,239,230,.35);border-radius:14px;padding:18px 20px}
+.chalk .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.chalk .row+.row{margin-top:10px}
+.chalk u{text-decoration:none;border-bottom:2px solid var(--yel)}
+.chalk .tag{font-size:16px;background:rgba(241,239,230,.14);border-radius:20px;padding:1px 10px}
+.chalk .arrow{color:var(--yel);font-size:28px;line-height:1;text-align:center;margin:4px 0}
+.chalk .note{font-size:17px;opacity:.85;margin-top:10px}
+@media(max-width:700px){.bwrap{grid-template-columns:1fr}}
+</style>
+<header class="board">
+  <div class="bwrap">
+    <div>
+      <h1>Как рождаются слова</h1>
+      <p class="sub">Способы словообразования · 6 класс · тренажёр</p>
+    </div>
+    <div class="chalk" aria-label="Пример перехода слова в другую часть речи">
+      <div class="row">Мама достала <u>столовую</u> ложку. <span class="tag">ложку (какую?) — прил.</span></div>
+      <div class="arrow">↓</div>
+      <div class="row">Мы обедали в <u>столовой</u>. <span class="tag">в (чём?) — сущ.</span></div>
+      <div class="note">Новых морфем нет, слово то же — а часть речи другая. Это и есть переход.</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+.steps button{flex:none;min-height:44px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:22px;padding:6px 16px;font-size:15px;white-space:nowrap}
+.steps button[aria-current=true]{background:var(--board);color:#fff;border-color:var(--board)}
+.steps .done::after{content:" ✓";color:var(--ok)}
+.steps button[aria-current=true].done::after{color:var(--yel)}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 64px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 2px 0 var(--line)}
+.card+.card{margin-top:18px}
+.card h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 18px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:15px;margin-bottom:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.word{font-family:"PT Serif",Georgia,serif;font-size:clamp(34px,6vw,46px);font-weight:700;line-height:1.1}
+.ctx{color:var(--mute);margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:18px}
+.opt{min-height:48px;text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 14px;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--ink)}
+.linkbtn{background:none;border:0;color:var(--acc);text-decoration:underline;padding:8px 0;min-height:44px}
+.fb{margin-top:16px;border-radius:12px;padding:12px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb>b:first-child{display:block;margin-bottom:2px}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.next{margin-top:18px;min-height:48px;border:0;border-radius:12px;background:var(--board);color:#fff;padding:10px 22px;font-weight:700}
+.pair{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.pair:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sent{font-size:20px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.opts.three{grid-template-columns:1fr}}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 6px;font-family:"PT Serif",Georgia,serif;font-size:clamp(22px,4vw,30px);font-weight:700}
+.cw{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:2px 12px}
+.cw.empty{color:var(--mute);border-style:dashed}
+.ca{color:var(--acc)}
+.link .sent b{font-family:"PT Serif",Georgia,serif}
+.star{display:inline-block;font-size:13px;background:var(--yel);color:#3b2d00;border-radius:12px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+</style>
+<nav class="steps" id="steps" aria-label="Шаги"></nav>
+<main id="main"></main>
+</div>
+
+<div class="print-only" id="print"></div>
+
+<style>
+.memo{display:grid;gap:10px;margin-top:6px}
+.m{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;border-bottom:1px solid var(--line);padding:10px 0}
+.m:last-child{border-bottom:0}
+.m h3{font-size:18px}
+.m .ex{font-family:"PT Serif",Georgia,serif;font-size:19px}
+.m .ex small{display:block;font-family:"PT Sans",sans-serif;color:var(--mute);font-size:15px}
+.p{color:#2f6fd0}.s{color:#c2561b}.r{border-bottom:2px solid currentColor}
+@media(max-width:600px){.m{grid-template-columns:1fr}}
+.howto{counter-reset:h;list-style:none;padding:0;margin:8px 0 0}
+.howto li{counter-increment:h;padding-left:40px;position:relative;margin:10px 0}
+.howto li::before{content:counter(h);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--board);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+.score{font-family:"PT Serif",Georgia,serif;font-size:clamp(44px,8vw,64px);font-weight:700;line-height:1}
+.res{display:grid;gap:8px;margin:18px 0}
+.res div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.res span:last-child{white-space:nowrap;font-weight:700}
+.topics li{margin:8px 0}
+.printbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.printbox label{display:flex;gap:8px;align-items:center;min-height:44px}
+.printbox input{width:20px;height:20px}
+.small{font-size:14px;color:var(--mute);margin-top:10px}
+@media print{
+  .screen-only{display:none!important}
+  .print-only{display:block!important;color:#000;background:#fff;font:12pt/1.45 "PT Sans",Arial,sans-serif}
+  body{background:#fff}
+  .pc h1{font-size:18pt;margin:0 0 4pt}
+  .pc h2{font-size:13pt;margin:14pt 0 6pt}
+  .pc table{width:100%;border-collapse:collapse}
+  .pc td,.pc th{border:1px solid #888;padding:5pt 6pt;text-align:left;vertical-align:top}
+  .pc .blank{display:inline-block;min-width:5.5cm;border-bottom:1px solid #000}
+  .pc ol{margin:0;padding-left:18pt}.pc li{margin:4pt 0}
+  .pc mark{border-bottom:2px solid #000}
+  .pc .ans{page-break-before:always}
+}
+</style>
+
+<script>
+{
+const M={pref:'приставочный',suf:'суффиксальный',prefsuf:'приставочно-суффиксальный',bessuf:'бессуффиксный',comp:'сложение',conv:'переход в другую часть речи'};
+const MK=Object.keys(M);
+const P={noun:'существительное',adj:'прилагательное',adv:'наречие'};
+
+const T1=[
+ {w:'лесник',from:'лес',a:'suf',ex:'К основе «лес» прибавили суффикс -ник-.'},
+ {w:'пригород',from:'город',a:'pref',ex:'К слову «город» прибавили только приставку при-.'},
+ {w:'мороженое',ctx:'Мороженое растаяло.',from:'мороженый (прил.: мороженая рыба)',a:'conv',ex:'Прилагательное «мороженое» стало существительным. Ни одной новой морфемы — изменилась только часть речи.'},
+ {w:'подснежник',from:'снег',a:'prefsuf',ex:'Приставка под- и суффикс -ник- присоединились одновременно: слова «подснег» нет.'},
+ {w:'синь',from:'синий',a:'bessuf',ex:'У слова «синий» отбросили окончание, ничего не добавив. Получилось существительное.'},
+ {w:'пароход',from:'пар + ходить',a:'comp',ex:'Сложили две основы через соединительную гласную о: пар-о-ход.'},
+ {w:'дежурный',ctx:'Дежурный открыл форточку.',from:'дежурный (прил.: дежурный врач)',a:'conv',ex:'Здесь «дежурный» — это человек (кто?), существительное. Образовано от прилагательного без новых морфем — переходом.'},
+ {w:'читатель',from:'читать',a:'suf',ex:'К основе «чита-» прибавили суффикс -тель-.'},
+ {w:'заплыв',from:'заплыть',a:'bessuf',ex:'У глагола «заплыть» отбросили -ть, нового суффикса не добавили.'},
+ {w:'перечитать',from:'читать',a:'pref',ex:'К глаголу «читать» прибавили приставку пере-.'},
+ {w:'вуз',from:'высшее учебное заведение',a:'comp',ex:'Сложили начальные буквы слов: в-у-з. Это сложение с сокращением (сложносокращённое слово).'},
+ {w:'столовая',ctx:'Мы обедали в столовой.',from:'столовый (прил.: столовая ложка)',a:'conv',ex:'Прилагательное стало существительным — названием места. Морфемы те же, поменялась часть речи.'},
+ {w:'подстаканник',from:'стакан',a:'prefsuf',ex:'Приставка под- и суффикс -ник- добавились вместе: слов «подстакан» и «стаканник» нет.'},
+ {w:'сине-зелёный',from:'синий + зелёный',a:'comp',ex:'Сложили две основы прилагательных; такие слова пишутся через дефис.'}
+];
+
+const T2=[
+ {s:[{t:'[[Рабочий]] день подходил к концу.',a:'adj',ex:'Отвечает на вопрос «какой?» и относится к слову «день».'},{t:'[[Рабочий]] ловко чинил забор.',a:'noun',ex:'Называет человека: (кто?) рабочий. Это подлежащее.'}]},
+ {s:[{t:'Мама достала [[столовую]] ложку.',a:'adj',ex:'Ложку (какую?) столовую — признак предмета.'},{t:'В [[столовой]] пахло блинами.',a:'noun',ex:'Пахло (где? в чём?) в столовой — это название места.'}]},
+ {s:[{t:'[[Дежурный]] врач осмотрел мальчика.',a:'adj',ex:'Врач (какой?) дежурный — рядом есть слово, к которому относится признак.'},{t:'[[Дежурный]] вытер доску.',a:'noun',ex:'(Кто?) дежурный вытер доску — само слово называет человека.'}]},
+ {s:[{t:'[[Больной]] зуб ныл всю ночь.',a:'adj',ex:'Зуб (какой?) больной.'},{t:'[[Больной]] послушно выпил лекарство.',a:'noun',ex:'(Кто?) больной — человек, подлежащее.'}]},
+ {s:[{t:'[[Взрослый]] пёс лениво зевнул.',a:'adj',ex:'Пёс (какой?) взрослый.'},{t:'[[Взрослые]] сидели за столом и пили чай.',a:'noun',ex:'(Кто?) взрослые — люди. Слова, к которому относился бы признак, нет.'}]},
+ {s:[{t:'Рыбак купил [[мороженую]] рыбу.',a:'adj',ex:'Рыбу (какую?) мороженую.'},{t:'[[Мороженое]] быстро растаяло на солнце.',a:'noun',ex:'(Что?) мороженое — название предмета, подлежащее.'}]},
+ {s:[{t:'[[Учёный]] совет собрался в зале.',a:'adj',ex:'Совет (какой?) учёный.'},{t:'[[Учёный]] рассказал школьникам о звёздах.',a:'noun',ex:'(Кто?) учёный — человек.'}]},
+ {star:1,s:[{t:'Мы долго любовались [[зимой]].',a:'noun',ex:'Любовались (чем?) зимой — это существительное «зима» в творительном падеже.'},{t:'[[Зимой]] рано темнеет.',a:'adv',ex:'Темнеет (когда?) зимой — слово не называет предмет, а указывает на время. Это наречие.'}]},
+ {star:1,s:[{t:'Брат увлёкся [[бегом]].',a:'noun',ex:'Увлёкся (чем?) бегом — существительное «бег».'},{t:'Мальчик [[бегом]] бросился к реке.',a:'adv',ex:'Бросился (как?) бегом — это наречие, признак действия.'}]}
+];
+
+const T3=[
+ {o:['Мы обедали в [[столовой]].','На [[столике]] стояла ваза.','На столе горела [[настольная]] лампа.'],a:0,ex:['столовая ← прилагательное «столовый» — переход','столик ← стол — суффиксальный (-ик-)','настольная ← стол — приставочно-суффиксальный (на- и -н-)']},
+ {o:['[[Учитель]] вошёл в класс.','[[Учёный]] изучал вулканы.','[[Учительница]] проверила тетради.'],a:1,ex:['учитель ← учить — суффиксальный (-тель-)','учёный ← прилагательное «учёный» — переход','учительница ← учитель — суффиксальный (-ниц-)']},
+ {o:['[[Часовой]] стоял у ворот.','[[Часовщик]] чинил будильник.','На полке тикали [[часики]].'],a:0,ex:['часовой ← прилагательное «часовой» (часовая стрелка) — переход','часовщик ← часы — суффиксальный','часики ← часы — суффиксальный (-ик-)']},
+ {o:['[[Прохожий]] спросил дорогу.','[[Пешеход]] перешёл улицу.','[[Переход]] через дорогу был закрыт.'],a:0,ex:['прохожий ← прилагательное «прохожий» (прохожий человек) — переход','пешеход ← пеший + ходить — сложение','переход ← переходить — бессуффиксный']},
+ {o:['[[Знакомство]] было приятным.','[[Незнакомец]] улыбнулся.','[[Знакомый]] помахал мне рукой.'],a:2,ex:['знакомство ← знакомый — суффиксальный (-ств-)','незнакомец ← незнакомый — суффиксальный (-ец-)','знакомый ← прилагательное «знакомый» — переход']},
+ {o:['[[Зверёк]] выглянул из-за куста.','Пугливое [[животное]] спряталось в норе.','[[Перелёт]] птиц начался в сентябре.'],a:1,ex:['зверёк ← зверь — суффиксальный (-ёк-)','животное ← прилагательное «животный» (животный мир) — переход. Заметь: к нему относится прилагательное «пугливое», как к любому существительному','перелёт ← перелететь — бессуффиксный']}
+];
+
+const M4=['pref','suf','prefsuf','bessuf'];
+const T4=[
+ {w:['вода','подводный','подводник'],l:[
+  {a:'prefsuf',ex:'«Подводный» — находящийся <b>под водой</b>. В объяснении слово «вода», и к нему прибавили сразу приставку под- и суффикс -н-. Слово «водный» значит «связанный с водой» — это другое значение.'},
+  {a:'suf',ex:'Подводник — тот, кто служит на подводной лодке. К основе «подводн-» прибавили суффикс -ик-.'}]},
+ {w:['город','пригород','пригородный'],l:[
+  {a:'pref',ex:'К слову «город» прибавили только приставку при-.'},
+  {a:'suf',ex:'Пригородный — относящийся <b>к пригороду</b>. Приставка при- уже была в слове «пригород», новым стал только суффикс -н-.'}]},
+ {w:['рад','радость','радостный','нерадостный'],l:[
+  {a:'suf',ex:'К основе «рад-» прибавили суффикс -ость-.'},
+  {a:'suf',ex:'Радостный — полный радости. К основе «радост-» прибавили суффикс -н-.'},
+  {a:'pref',ex:'Нерадостный — это «<b>не радостный</b>». К готовому прилагательному прибавили только приставку не-.'}]},
+ {w:['ходить','выходить','выход'],l:[
+  {a:'pref',ex:'К глаголу «ходить» прибавили приставку вы-.'},
+  {a:'bessuf',ex:'У глагола «выходить» отбросили -ить и ничего не прибавили — получилось существительное.'}]},
+ {w:['море','заморский'],l:[
+  {a:'prefsuf',ex:'«Заморский» — находящийся <b>за морем</b>. К слову «море» прибавили сразу приставку за- и суффикс -ск-. Слово «морской» значит «связанный с морем» — оно тут не подходит.'}]},
+ {w:['писать','переписать','переписчик'],l:[
+  {a:'pref',ex:'К глаголу «писать» прибавили приставку пере-.'},
+  {a:'suf',ex:'Переписчик — тот, кто <b>переписывает</b>. Приставка пере- уже была в глаголе, новым стал только суффикс -чик-.'}]},
+ {w:['берёза','подберёзовик'],l:[
+  {a:'prefsuf',ex:'Подберёзовик — гриб, который растёт <b>под берёзой</b>. Приставка под- и суффикс -овик- появились одновременно.'}]},
+ {w:['синий','синеть','посинеть'],l:[
+  {a:'suf',ex:'К основе «син-» прибавили суффикс -е-: синий → синеть.'},
+  {a:'pref',ex:'К глаголу «синеть» прибавили только приставку по-.'}]}
+];
+const T5=[
+ {w:'подводный',o:['водный','вода'],a:1,m:'prefsuf',ex:'Подводный — находящийся под водой. В объяснении слово «вода». Прибавили под- и -н- сразу.'},
+ {w:'нерадостный',o:['радость','радостный'],a:1,m:'pref',ex:'Нерадостный — «не радостный». Прибавили только не-.'},
+ {w:'пригородный',o:['город','пригород'],a:1,m:'suf',ex:'Пригородный — относящийся к пригороду. Приставка уже была, прибавили только -н-.'},
+ {w:'заморский',o:['морской','море'],a:1,m:'prefsuf',ex:'Заморский — находящийся за морем. Прибавили за- и -ск- сразу.'},
+ {w:'переписчик',o:['писать','переписать'],a:1,m:'suf',ex:'Переписчик — тот, кто переписывает. Прибавили только -чик-.'},
+ {w:'выход',o:['ход','выходить'],a:1,m:'bessuf',ex:'Выход — это когда выходят (или место, где выходят). В объяснении глагол «выходить». От него отбросили -ить, ничего не прибавив.'}
+];
+const hl=t=>t.replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');
+const STEPS=['Памятка','1. Способ образования','2. Одно слово — две части речи','3. Найди перебежчика','4. Цепочки','5. От какого слова?','Итог'];
+const FIN=STEPS.length-1;
+const st={step:0,
+ t1:{i:0,res:[],miss:{}},
+ t2:{i:0,res:[],cur:[null,null]},
+ t3:{i:0,res:[]},
+ t4:{i:0,res:[],miss:{},order:0},
+ t5:{i:0,res:[]}};
+const fresh={1:()=>({i:0,res:[],miss:{}}),2:()=>({i:0,res:[],cur:[null,null]}),3:()=>({i:0,res:[]}),4:()=>({i:0,res:[],miss:{},order:0}),5:()=>({i:0,res:[]})};
+const DATA={1:T1,2:T2,3:T3,4:T4,5:T5};
+const main=document.getElementById('main'),nav=document.getElementById('steps');
+
+function isDone(k){return DATA[k]?st['t'+k].res.length===DATA[k].length:false}
+function drawNav(){nav.innerHTML=STEPS.map((s,k)=>`<button data-go="${k}" aria-current="${st.step===k}" class="${isDone(k)?'done':''}">${s}</button>`).join('')}
+function go(k){st.step=k;drawNav();render();main.scrollIntoView({block:'start'});const b=nav.querySelector('[aria-current=true]');if(b)b.scrollIntoView({inline:'center',block:'nearest'})}
+function bar(i,n){return `<div class="bar"><i style="width:${Math.round(i/n*100)}%"></i></div>`}
+const ok=r=>r.filter(Boolean).length;
+
+function render(){
+ const s=st.step;
+ if(s===0)return rMemo();
+ if(s===1)return isDone(1)?rDone(1):r1();
+ if(s===2)return isDone(2)?rDone(2):r2();
+ if(s===3)return isDone(3)?rDone(3):r3();
+ if(s===4)return isDone(4)?rDone(4):r4();
+ if(s===5)return isDone(5)?rDone(5):r5();
+ rFinal();
+}
+
+function rMemo(){
+ main.innerHTML=`<div class="card"><h2>Шесть способов образовать слово</h2>
+ <p class="lead">Чтобы узнать способ, найди слово, от которого образовано данное, и посмотри, что к нему прибавили (или отняли). <span class="p">Синим</span> — приставки, <span class="s">оранжевым</span> — суффиксы.</p>
+ <div class="memo">
+  <div class="m"><h3>Приставочный</h3><div class="ex"><span class="p">при</span>город ← город<small>прибавили только приставку</small></div></div>
+  <div class="m"><h3>Суффиксальный</h3><div class="ex">лес<span class="s">ник</span> ← лес<small>прибавили только суффикс</small></div></div>
+  <div class="m"><h3>Приставочно-суффиксальный</h3><div class="ex"><span class="p">под</span>снеж<span class="s">ник</span> ← снег<small>приставка и суффикс одновременно: слова «подснег» нет</small></div></div>
+  <div class="m"><h3>Бессуффиксный</h3><div class="ex">выход ← выходить<small>часть слова отбросили, ничего не добавив</small></div></div>
+  <div class="m"><h3>Сложение</h3><div class="ex">пар-о-ход, сине-зелёный, вуз<small>соединили основы или части слов</small></div></div>
+  <div class="m"><h3>Переход из одной части речи в другую</h3><div class="ex">столовая ложка → в столовой<small>морфемы те же, меняется часть речи</small></div></div>
+ </div></div>
+ <div class="card"><h2>Как распознать переход</h2>
+ <ol class="howto">
+  <li><b>Задай вопрос к слову в предложении.</b> Какой? — прилагательное. Кто? что? — существительное. Как? когда? — наречие.</li>
+  <li><b>Поищи слово, к которому относится признак.</b> «Рабочий <i>день</i>» — признак относится к слову «день», значит, прилагательное. «Рабочий пришёл» — такого слова нет, значит, существительное.</li>
+  <li><b>Попробуй подставить прилагательное.</b> К существительному его можно добавить: «<i>опытный</i> рабочий», «<i>школьная</i> столовая».</li>
+ </ol>
+ </div>
+ <div class="card"><h2>От какого слова образовано?</h2>
+ <p class="lead">Главная ловушка: приставочный способ путают с приставочно-суффиксальным. Чтобы не ошибиться, ищи <b>ближайшее</b> слово, от которого образовано данное.</p>
+ <ol class="howto">
+  <li><b>Объясни значение слова.</b> Подводный — «находящийся под водой». Пригородный — «относящийся к пригороду».</li>
+  <li><b>Однокоренное слово из объяснения — производящее.</b> Для «подводный» это «вода», для «пригородный» — «пригород».</li>
+  <li><b>Сравни два слова: что появилось нового?</b> Считай только новое. Если приставка уже была в производящем слове, её не считаем.</li>
+ </ol>
+ <div class="memo">
+  <div class="m"><h3>вода → <span class="p">под</span>вод<span class="s">н</span>ый</h3><div class="ex">приставочно-суффиксальный<small>новые и приставка, и суффикс. Не от «водный»: «водный» значит «связанный с водой»</small></div></div>
+  <div class="m"><h3>пригород → пригород<span class="s">н</span>ый</h3><div class="ex">суффиксальный<small>приставка при- уже была, новый только суффикс</small></div></div>
+  <div class="m"><h3>радостный → <span class="p">не</span>радостный</h3><div class="ex">приставочный<small>«не радостный»: новая только приставка</small></div></div>
+ </div>
+ <button class="next" data-go="1">Начать задания →</button></div>`;
+}
+
+function r4(){
+ const t=st.t4,q=T4[t.i];
+ const need=q.w.length>2;
+ if(t.placed===undefined){t.placed=need?1:q.w.length;t.link=0;t.cur=[];t.err=0;
+  let p=q.w.slice(1);if(p.length>1){do{p.sort(()=>Math.random()-.5)}while(p.join()===q.w.slice(1).join())}t.pool=p}
+ const chain=q.w.slice(0,t.placed).map((w,i)=>`<span class="cw">${w}</span>`).join('<span class="ca">→</span>')+(t.placed<q.w.length?'<span class="ca">→</span><span class="cw empty">?</span>':'');
+ const ordering=t.placed<q.w.length;
+ main.innerHTML=`<div class="card"><div class="meta"><span>Задание 4 · Цепочка слов</span><span>${t.i+1} из ${T4.length}</span></div>${bar(t.i,T4.length)}
+ <p class="lead">${ordering?'Восстанови цепочку: нажимай слова по порядку — каждое следующее образовано от предыдущего.':'Теперь определи способ для каждого шага цепочки.'}</p>
+ <div class="chain">${chain}</div>
+ ${ordering?`<div class="opts">${t.pool.map(w=>`<button class="opt" data-w="${w}" ${q.w.indexOf(w)<t.placed?'disabled hidden':''}>${w}</button>`).join('')}</div><div class="fb" id="fb"></div>`:
+ q.l.map((x,j)=>`<div class="pair link" data-j="${j}" ${j>t.link?'hidden':''}><div class="sent"><b>${q.w[j]}</b> → <b>${q.w[j+1]}</b></div>
+  <div class="opts">${M4.map(k=>`<button class="opt" data-a="${k}">${M[k]}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}
+ <button class="next" id="nx" hidden>Дальше →</button></div>`;
+ if(ordering){
+  main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const fb=main.querySelector('#fb');
+   if(b.dataset.w===q.w[t.placed]){t.placed++;render()}
+   else{t.err++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),600);
+    fb.className='fb show bad';fb.innerHTML=`<b>Не это слово.</b>Следующее слово должно получаться из «${q.w[t.placed-1]}», если прибавить или отнять одну-две морфемы. Сначала идут слова с меньшим числом морфем.`}
+  });
+  return;
+ }
+ main.querySelectorAll('.link').forEach(p=>{
+  const j=+p.dataset.j,x=q.l[j];
+  if(t.cur[j]!==undefined){paint(p,x,t.cur[j].pick);return}
+  p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const right=b.dataset.a===x.a;
+   if(!right)t.miss[x.a]=(t.miss[x.a]||0)+1;
+   t.cur[j]={ok:right,pick:b.dataset.a};t.link=j+1;render();
+  });
+ });
+ function paint(p,x,pick){
+  p.querySelectorAll('.opt').forEach(y=>{y.disabled=true;if(y.dataset.a===x.a)y.classList.add('ok');else if(y.dataset.a===pick)y.classList.add('bad')});
+  const right=pick===x.a,fb=p.querySelector('.fb');fb.className='fb show '+(right?'ok':'bad');
+  fb.innerHTML=`<b>${right?'Верно!':'Правильно: '+M[x.a]+'.'}</b>${x.ex}`;
+ }
+ if(t.cur.length===q.l.length){
+  const nx=main.querySelector('#nx');nx.hidden=false;nx.focus();
+  nx.onclick=()=>{if(t.err)t.order++;t.res.push(!t.err&&t.cur.every(c=>c.ok));t.i++;delete t.placed;drawNav();render()};
+ }
+}
+
+function r5(){
+ const t=st.t5,q=T5[t.i];
+ main.innerHTML=`<div class="card"><div class="meta"><span>Задание 5 · От какого слова образовано?</span><span>${t.i+1} из ${T5.length}</span></div>${bar(t.i,T5.length)}
+ <p class="lead">Объясни значение слова про себя и выбери слово, от которого оно образовано.</p>
+ <div class="word">${q.w}</div>
+ <div class="opts three" style="grid-template-columns:repeat(2,minmax(0,1fr))">${q.o.map((x,j)=>`<button class="opt" data-j="${j}">от «${x}»</button>`).join('')}</div>
+ <div class="fb" id="fb"></div><button class="next" id="nx" hidden>Дальше →</button></div>`;
+ main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const right=+b.dataset.j===q.a;
+  main.querySelectorAll('.opt').forEach(y=>{y.disabled=true;if(+y.dataset.j===q.a)y.classList.add('ok')});
+  if(!right)b.classList.add('bad');
+  t.res.push(right);
+  const fb=main.querySelector('#fb');fb.className='fb show '+(right?'ok':'bad');
+  fb.innerHTML=`<b>${right?'Верно!':'Нет, от «'+q.o[q.a]+'».'}</b>${q.ex} Способ: ${M[q.m]}.`;
+  const nx=main.querySelector('#nx');nx.hidden=false;nx.focus();
+  nx.onclick=()=>{t.i++;drawNav();render()};
+ });
+}
+
+function r1(){
+ const t=st.t1,q=T1[t.i];
+ main.innerHTML=`<div class="card"><div class="meta"><span>Задание 1 · Определи способ образования</span><span>${t.i+1} из ${T1.length}</span></div>${bar(t.i,T1.length)}
+ <div class="word">${q.w}</div>${q.ctx?`<div class="ctx">${q.ctx}</div>`:''}
+ <button class="linkbtn" id="hint">Подсказка: от какого слова?</button><div id="ht" hidden>Образовано от: <b>${q.from}</b></div>
+ <div class="opts">${MK.map(k=>`<button class="opt" data-a="${k}">${M[k]}</button>`).join('')}</div>
+ <div class="fb" id="fb"></div><button class="next" id="nx" hidden>Дальше →</button></div>`;
+ main.querySelector('#hint').onclick=()=>{main.querySelector('#ht').hidden=false};
+ main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const right=b.dataset.a===q.a;
+  main.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.a===q.a)x.classList.add('ok')});
+  if(!right){b.classList.add('bad');t.miss[q.a]=(t.miss[q.a]||0)+1}
+  t.res.push(right);
+  const fb=main.querySelector('#fb');fb.className='fb show '+(right?'ok':'bad');
+  fb.innerHTML=`<b>${right?'Верно!':'Не совсем. Правильно: '+M[q.a]+'.'}</b>${q.w} ← ${q.from}. ${q.ex}`;
+  const nx=main.querySelector('#nx');nx.hidden=false;nx.focus();
+  nx.onclick=()=>{t.i++;drawNav();render()};
+ });
+}
+
+function r2(){
+ const t=st.t2,q=T2[t.i];
+ main.innerHTML=`<div class="card"><div class="meta"><span>Задание 2 · Какая часть речи выделенное слово?</span><span>${t.i+1} из ${T2.length}</span></div>${bar(t.i,T2.length)}
+ ${q.star?'<p class="lead">Повышенная сложность <span class="star">★</span> — тут слово может стать наречием.</p>':''}
+ ${q.s.map((x,j)=>`<div class="pair" data-j="${j}"><div class="sent">${hl(x.t)}</div>
+  <div class="opts three">${Object.keys(P).map(k=>`<button class="opt" data-a="${k}">${P[k]}</button>`).join('')}</div>
+  <div class="fb"></div></div>`).join('')}
+ <button class="next" id="nx" hidden>Дальше →</button></div>`;
+ t.cur=[null,null];
+ main.querySelectorAll('.pair').forEach(p=>{
+  const j=+p.dataset.j,x=q.s[j];
+  p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   const right=b.dataset.a===x.a;
+   p.querySelectorAll('.opt').forEach(y=>{y.disabled=true;if(y.dataset.a===x.a)y.classList.add('ok')});
+   if(!right)b.classList.add('bad');
+   t.cur[j]=right;
+   const fb=p.querySelector('.fb');fb.className='fb show '+(right?'ok':'bad');
+   fb.innerHTML=`<b>${right?'Верно!':'Правильно: '+P[x.a]+'.'}</b>${x.ex}`;
+   if(t.cur.every(v=>v!==null)){
+    const nx=main.querySelector('#nx');nx.hidden=false;nx.focus();
+    nx.onclick=()=>{t.res.push(t.cur[0]&&t.cur[1]);t.i++;drawNav();render()};
+   }
+  });
+ });
+}
+
+function r3(){
+ const t=st.t3,q=T3[t.i];
+ main.innerHTML=`<div class="card"><div class="meta"><span>Задание 3 · Найди слово, образованное переходом</span><span>${t.i+1} из ${T3.length}</span></div>${bar(t.i,T3.length)}
+ <p class="lead">Только одно из выделенных слов «перебежало» из другой части речи. Остальные образованы иначе.</p>
+ <div class="opts" style="grid-template-columns:1fr">${q.o.map((x,j)=>`<button class="opt sent" data-j="${j}">${hl(x)}</button>`).join('')}</div>
+ <div class="fb" id="fb"></div><button class="next" id="nx" hidden>Дальше →</button></div>`;
+ main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const right=+b.dataset.j===q.a;
+  main.querySelectorAll('.opt').forEach(y=>{y.disabled=true;if(+y.dataset.j===q.a)y.classList.add('ok')});
+  if(!right)b.classList.add('bad');
+  t.res.push(right);
+  const fb=main.querySelector('#fb');fb.className='fb show '+(right?'ok':'bad');
+  fb.innerHTML=`<b>${right?'Верно!':'Не то слово.'}</b>Как образованы все три:<ul>${q.ex.map(e=>`<li>${e}</li>`).join('')}</ul>`;
+  const nx=main.querySelector('#nx');nx.hidden=false;nx.focus();
+  nx.onclick=()=>{t.i++;drawNav();render()};
+ });
+}
+
+function rDone(k){
+ const r=st['t'+k].res,n=r.length;
+ main.innerHTML=`<div class="card"><h2>${STEPS[k]}</h2><p class="lead">Задание выполнено: ${ok(r)} из ${n}.</p>
+ <button class="next" data-go="${k+1}">${k+1<FIN?'Следующее задание →':'К итогу →'}</button>
+ <button class="linkbtn" id="again">Пройти это задание заново</button></div>`;
+ main.querySelector('#again').onclick=()=>{st['t'+k]=fresh[k]();drawNav();render()};
+}
+
+function rFinal(){
+ const R=[1,2,3,4,5].map(k=>st['t'+k].res);
+ const tot=R.reduce((s,r)=>s+ok(r),0),max=[1,2,3,4,5].reduce((s,k)=>s+DATA[k].length,0);
+ const started=R.some(r=>r.length);
+ const topics=[];
+ const miss={};[st.t1.miss,st.t4.miss].forEach(m=>Object.keys(m).forEach(k=>miss[k]=1));
+ Object.keys(miss).forEach(k=>topics.push(`Способ «${M[k]}» — перечитай пример в памятке.`));
+ const b2=R[1].map((v,i)=>!v?T2[i]:null).filter(Boolean);
+ if(b2.some(x=>!x.star))topics.push('Как отличить прилагательное от существительного: ищи слово, к которому относится признак, и задавай вопрос.');
+ if(b2.some(x=>x.star))topics.push('Существительное или наречие («зимой», «бегом»): спроси «чем?» или «когда? как?».');
+ if(R[2].some(v=>!v))topics.push('Переход или суффикс: при переходе к слову ничего не прибавляют и ничего не отнимают.');
+ if(st.t4.order)topics.push('Порядок в цепочке: каждое следующее слово образовано от предыдущего, в нём на одну-две морфемы больше.');
+ if(R[4].some(v=>!v)||miss.prefsuf||miss.pref)topics.push('Как найти производящее слово: объясни значение («подводный — под водой») и сравни, что появилось нового.');
+ const names=['1. Способ образования','2. Одно слово — две части речи (пара засчитывается, если обе части верны)','3. Найди перебежчика','4. Цепочки (засчитывается, если без ошибок)','5. От какого слова?'];
+ main.innerHTML=`<div class="card"><h2>Итог</h2>
+ ${started?`<div class="score">${tot} / ${max}</div>
+ <div class="res">${names.map((nm,i)=>`<div><span>${nm}</span><span>${ok(R[i])} из ${DATA[i+1].length}</span></div>`).join('')}</div>
+ <h3>Темы на повторение</h3>
+ ${topics.length?`<ul class="topics">${topics.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>Ошибок нет — отличная работа!</p>'}`:'<p class="lead">Здесь появится результат, когда пройдёшь задания.</p>'}
+ </div>
+ <div class="card"><h2>Карточка для печати</h2>
+ <p class="lead">Те же пять заданий на бумаге.</p>
+ <div class="printbox"><label><input type="checkbox" id="withAns"> с ответами (на отдельной странице)</label>
+ <button class="next" id="pr" style="margin-top:0">Распечатать</button></div>
+ <p class="small">Печать срабатывает, когда страница открыта в браузере напрямую, например по ссылке GitHub Pages. В окне предпросмотра Claude она может не открыться.</p></div>`;
+ main.querySelector('#pr').onclick=()=>{buildPrint(main.querySelector('#withAns').checked);try{window.print()}catch(e){}};
+}
+
+function buildPrint(withAns){
+ const w1=t=>t.match(/\[\[(.+?)\]\]/)[1];
+ const t1=`<h2>1. Определи, от какого слова и каким способом образовано слово</h2><table><tr><th>Слово</th><th>От какого слова</th><th>Способ</th></tr>${T1.map(q=>`<tr><td><b>${q.w}</b>${q.ctx?`<br><small>${q.ctx}</small>`:''}</td><td></td><td></td></tr>`).join('')}</table>`;
+ const t2=`<h2>2. Определи часть речи выделенного слова</h2><ol>${T2.map(q=>q.s.map(x=>`<li>${hl(x.t)} — <span class="blank"></span>${q.star?' ★':''}</li>`).join('')).join('')}</ol>`;
+ const t3=`<h2>3. В каждом ряду подчеркни слово, образованное переходом из одной части речи в другую</h2><ol>${T3.map(q=>`<li>${q.o.map(hl).join(' &nbsp;·&nbsp; ')}</li>`).join('')}</ol>`;
+ const t4=`<h2>4. Восстанови цепочку и подпиши над каждой стрелкой способ образования</h2><ol>${T4.map(q=>`<li><b>${q.w[0]}</b>${q.w.slice(1).map(()=>' → <span class="blank" style="min-width:3cm"></span>').join('')}${q.w.length>2?` &nbsp;<small>(слова: ${(r=>[r.pop(),...r])(q.w.slice(1)).join(', ')})</small>`:` &nbsp;<small>(слово: ${q.w[1]})</small>`}</li>`).join('')}</ol>`;
+ const t5=`<h2>5. Объясни значение слова и подчеркни слово, от которого оно образовано</h2><ol>${T5.map(q=>`<li><b>${q.w}</b> — от «${q.o[0]}» или от «${q.o[1]}»? Способ: <span class="blank" style="min-width:4cm"></span></li>`).join('')}</ol>`;
+ const ans=withAns?`<div class="ans"><h1>Ответы</h1><h2>Задание 1</h2><ol>${T1.map(q=>`<li>${q.w} ← ${q.from} — ${M[q.a]}</li>`).join('')}</ol>
+  <h2>Задание 2</h2><ol>${T2.map(q=>q.s.map(x=>`<li>${w1(x.t)} — ${P[x.a]}</li>`).join('')).join('')}</ol>
+  <h2>Задание 3</h2><ol>${T3.map(q=>`<li>${w1(q.o[q.a])}</li>`).join('')}</ol>
+  <h2>Задание 4</h2><ol>${T4.map(q=>`<li>${q.w.map((w,i)=>i?` → (${M[q.l[i-1].a]}) ${w}`:w).join('')}</li>`).join('')}</ol>
+  <h2>Задание 5</h2><ol>${T5.map(q=>`<li>${q.w} ← ${q.o[q.a]} — ${M[q.m]}</li>`).join('')}</ol></div>`:'';
+ document.getElementById('print').innerHTML=`<div class="pc"><h1>Способы словообразования. Переход слов из одной части речи в другую</h1><p>Имя: <span class="blank"></span> &nbsp; Дата: <span class="blank" style="min-width:3cm"></span></p>${t1}${t2}${t3}${t4}${t5}${ans}</div>`;
+}
+
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+window.addEventListener('beforeprint',()=>{if(!document.getElementById('print').innerHTML)buildPrint(false)});
+drawNav();render();
+}
+</script>
+</body>
+</html>
