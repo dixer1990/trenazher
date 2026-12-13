@@ -2,7 +2,7 @@
    Работает только внутри этой папки и не трогает другие тренажёры.
    С интернетом берётся свежая версия, без интернета — сохранённая копия.
    Обновили тренажёр? Увеличьте номер в VERSION. */
-var VERSION = 'front-grammatiki-v2';
+var VERSION = 'front-grammatiki-v3';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-64.png'];
 
 self.addEventListener('install', function (e) {
